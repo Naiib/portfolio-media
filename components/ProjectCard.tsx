@@ -58,28 +58,7 @@ export default function ProjectCard({
           `View details for ${project.title}`,
         )}
       >
-        {project.gallery ? (
-          <div className="photo-gallery-preview" aria-hidden="true">
-            {project.gallery.slice(0, 2).map((photo, photoIdx) => (
-              <div
-                className={`photo-gallery-poster photo-gallery-poster-${photoIdx + 1}`}
-                key={photo.src}
-              >
-                <Image
-                  src={photo.src}
-                  alt=""
-                  fill
-                  sizes="(max-width: 700px) 48vw, 22vw"
-                />
-              </div>
-            ))}
-            <span className="photo-gallery-count">
-              {String(project.gallery.length).padStart(2, "0")}
-              <br />
-              {t(language, "FOTO", "PHOTOS")}
-            </span>
-          </div>
-        ) : project.videoGallery ? (
+        {project.videoGallery ? (
           <div className="video-card-cover" aria-hidden="true">
             {project.videoGallery.slice(0, 3).map((video, videoIdx) => (
               <div
@@ -102,6 +81,29 @@ export default function ProjectCard({
               {t(language, "KLIP", "CLIPS")}
             </span>
           </div>
+        ) : project.gallery ? (
+          <div className="photo-gallery-preview" aria-hidden="true">
+            {project.gallery.slice(0, 2).map((photo, photoIdx) => (
+              <div
+                className={`photo-gallery-poster photo-gallery-poster-${photoIdx + 1}`}
+                key={photo.src}
+              >
+                <Image
+                  src={photo.src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 700px) 48vw, 22vw"
+                />
+              </div>
+            ))}
+            <span className="photo-gallery-count">
+              {String(project.gallery.length).padStart(2, "0")}
+              <br />
+              {project.category === "photography"
+                ? t(language, "FOTO", "PHOTOS")
+                : t(language, "KARYA", "WORKS")}
+            </span>
+          </div>
         ) : project.thumbnail ? (
           <Image
             src={project.thumbnail}
@@ -114,9 +116,27 @@ export default function ProjectCard({
             }
           />
         ) : (
-          <div className="project-art project-art--fallback" aria-hidden="true">
-            <strong>{project.title}</strong>
-            <small>{categoryLabel}</small>
+          <div className="project-art project-art--video" aria-hidden="true">
+            <div className="video-stage-header">
+              <span className="video-live-pill">
+                <i />
+                LIVE OPS · AV ROUTING
+              </span>
+              <span className="video-stage-code">VMIX &amp; OBS (BASIC)</span>
+            </div>
+            <strong>Live Stream &amp; AV Setup</strong>
+            <small>
+              {t(
+                language,
+                "Audio-Visual Routing · Manajemen File · Troubleshooting",
+                "Audio-Visual Routing · File Management · Troubleshooting",
+              )}
+            </small>
+            <div className="video-timeline" aria-hidden="true">
+              <span className="video-track video-track-a" />
+              <span className="video-track video-track-b" />
+              <span className="video-track video-track-c" />
+            </div>
           </div>
         )}
       </button>
@@ -161,7 +181,19 @@ export default function ProjectCard({
               className="text-link project-gallery-trigger"
               onClick={() => onSelect(project)}
             >
-              {t(language, "Lihat detail", "View details")}
+              {project.videoGallery
+                ? t(
+                    language,
+                    `Tonton ${project.videoGallery.length} klip`,
+                    `Watch ${project.videoGallery.length} clips`,
+                  )
+                : project.gallery
+                  ? t(
+                      language,
+                      `Lihat galeri (${project.gallery.length})`,
+                      `View gallery (${project.gallery.length})`,
+                    )
+                  : t(language, "Lihat detail", "View details")}
               <Icon name="arrow" />
             </button>
 

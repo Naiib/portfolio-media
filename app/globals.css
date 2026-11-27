@@ -265,11 +265,24 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 .project-preview--sahabat { background: #fff; }
 .project-preview--sahabat img { object-fit: cover; object-position: center 37%; transform: scale(1.35); }
 .project-preview--brand { background: #111922; }
+.project-preview--committee { background: #e7ece9; }
+.project-preview--photography { background: #121a22; }
+.project-preview--video-live,
+.project-preview--video-edit { background: #0d151e; }
+.committee-preview,
 .photo-gallery-preview { display: flex; width: 100%; height: 100%; align-items: stretch; justify-content: center; gap: 0.75rem; }
+.committee-preview-poster,
 .photo-gallery-poster { position: relative; width: min(48%, 250px); height: 100%; overflow: hidden; border: 1px solid rgb(13 17 23 / 10%); border-radius: 0.35rem; background: #fff; box-shadow: 0 8px 18px rgb(13 17 23 / 12%); }
+.committee-preview-poster img,
 .photo-gallery-poster img { object-fit: cover; }
+.committee-preview-poster-2,
 .photo-gallery-poster-2 { transform: translateY(0.7rem); }
-.photo-gallery-count { position: absolute; right: 0.55rem; bottom: 0.55rem; padding: 0.38rem 0.5rem; border: 1px solid rgb(255 255 255 / 24%); border-radius: 0.25rem; background: rgb(13 17 23 / 78%); color: #fff; font-size: 0.55rem; font-weight: 650; letter-spacing: 0.12em; line-height: 1.45; text-align: center; }
+.committee-preview-count,
+.photo-gallery-count { position: absolute; right: 0.55rem; bottom: 0.55rem; z-index: 3; padding: 0.38rem 0.5rem; border: 1px solid rgb(255 255 255 / 24%); border-radius: 0.25rem; background: rgb(13 17 23 / 78%); color: #fff; font-size: 0.55rem; font-weight: 650; letter-spacing: 0.12em; line-height: 1.45; text-align: center; }
+.photo-preview-collage { display: grid; width: 100%; height: 100%; grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; gap: 0.5rem; }
+.photo-preview-frame { position: relative; overflow: hidden; border-radius: 0.35rem; border: 1px solid rgb(255 255 255 / 14%); background: #18222d; }
+.photo-preview-frame img { object-fit: cover; }
+.photo-preview-frame-1 { grid-row: 1 / -1; }
 .video-card-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.6rem; overflow: hidden; padding: 1rem; background: #0d151e; }
 .video-card-cover::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(7 11 16 / 76%)); content: ""; pointer-events: none; }
 .video-card-poster { position: relative; z-index: 0; height: 80%; aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid rgb(255 255 255 / 28%); border-radius: 0.55rem; background: #1b2530; box-shadow: 0 8px 20px rgb(0 0 0 / 28%); }
@@ -310,6 +323,11 @@ h1, h2, h3, p { overflow-wrap: break-word; }
   color: #d97706;
 }
 .dark .category-badge--video { color: #fbbf24; }
+.category-badge--photography {
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
 .project-role-pill { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
 .project-title-block h3 { margin: 0; font-size: 1.38rem; font-weight: 650; letter-spacing: -0.04em; line-height: 1.22; }
 .project-context-line { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.78rem; font-weight: 500; }
@@ -378,10 +396,17 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 
 .committee-gallery-close { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--foreground); cursor: pointer; font-size: 1.5rem; line-height: 1; }
 .committee-gallery-close svg { width: 1.1rem; height: 1.1rem; }
-.photo-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
-.photo-gallery-item { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 0.45rem; background: var(--surface); }
+.committee-gallery-grid,
+.photo-gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
+.committee-gallery-grid--landscape { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.committee-gallery-item,
+.photo-gallery-item { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid var(--line); border-radius: 0.45rem; background: var(--surface); }
+.committee-gallery-item--landscape { aspect-ratio: 3 / 2; }
+.committee-gallery-item img,
 .photo-gallery-item img { object-fit: cover; transition: transform 300ms ease; }
+.committee-gallery-item:hover img,
 .photo-gallery-item:hover img { transform: scale(1.04); }
+.committee-gallery-item span,
 .photo-gallery-item span { position: absolute; right: 0.4rem; bottom: 0.4rem; display: grid; width: 1.7rem; height: 1.7rem; place-items: center; border-radius: 50%; background: rgb(13 17 23 / 76%); color: #fff; font-size: 0.7rem; }
 
 .about-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: clamp(3rem, 9vw, 8rem); }

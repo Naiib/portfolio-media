@@ -1,7 +1,7 @@
 import { t, type Language } from "./Language";
 
 const socialLinks = [
-  { label: "WhatsApp", href: "https://wa.me/628569991702" },
+  { label: "WhatsApp", href: "https://wa.me/6285179931702" },
   { label: "LinkedIn", href: "https://linkedin.com/in/naqibmhtd" },
   { label: "GitHub", href: "https://github.com/naqibmhtd" },
   { label: "Instagram", href: "https://instagram.com/naiib_mhtd" },

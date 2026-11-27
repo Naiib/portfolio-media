@@ -42,6 +42,7 @@ export default function ProjectDetailModal({
   }, [project]);
 
   const copy = project ? getProjectCopy(project, language) : null;
+  const isLandscapeGallery = project?.galleryAspect === "landscape";
 
   return (
     <dialog
@@ -112,21 +113,33 @@ export default function ProjectDetailModal({
               ))}
             </div>
           ) : project.gallery ? (
-            <div className="project-detail-photo-gallery">
-              <div className="photo-gallery-grid">
+            <div className="project-detail-gallery">
+              <div
+                className={`committee-gallery-grid${
+                  isLandscapeGallery ? " committee-gallery-grid--landscape" : ""
+                }`}
+              >
                 {project.gallery.map((photo, index) => (
                   <a
                     href={photo.src}
                     target="_blank"
                     rel="noopener noreferrer"
                     key={photo.src}
-                    className="photo-gallery-item"
+                    className={`committee-gallery-item${
+                      isLandscapeGallery
+                        ? " committee-gallery-item--landscape"
+                        : ""
+                    }`}
                   >
                     <Image
                       src={photo.src}
                       alt={photo.alt[language]}
                       fill
-                      sizes="(max-width: 700px) 45vw, 22vw"
+                      sizes={
+                        isLandscapeGallery
+                          ? "(max-width: 700px) 90vw, 33vw"
+                          : "(max-width: 700px) 45vw, 22vw"
+                      }
                     />
                     <span>{String(index + 1).padStart(2, "0")}</span>
                   </a>
@@ -149,16 +162,28 @@ export default function ProjectDetailModal({
               />
             </div>
           ) : (
-            <div className="project-detail-media project-detail-placeholder">
-              <div className="project-art project-art--fallback" aria-hidden="true">
-                <strong>{project.title}</strong>
+            <div className="project-detail-video-banner">
+              <div className="project-art project-art--video" aria-hidden="true">
+                <div className="video-stage-header">
+                  <span className="video-live-pill">
+                    <i />
+                    LIVE OPS · AV ROUTING
+                  </span>
+                  <span className="video-stage-code">VMIX &amp; OBS (BASIC)</span>
+                </div>
+                <strong>Live Streaming &amp; Audio-Visual Operations</strong>
                 <small>
                   {t(
                     language,
-                    "Pratinjau karya",
-                    "Project preview",
+                    "Alur YouTube Live, Routing AV, vMix & OBS (Basic), Manajemen File & Troubleshooting",
+                    "YouTube Live Workflow, AV Routing, vMix & OBS (Basic), File Management & Troubleshooting",
                   )}
                 </small>
+                <div className="video-timeline" aria-hidden="true">
+                  <span className="video-track video-track-a" />
+                  <span className="video-track video-track-b" />
+                  <span className="video-track video-track-c" />
+                </div>
               </div>
             </div>
           )}

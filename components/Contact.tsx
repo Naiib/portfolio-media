@@ -6,8 +6,8 @@ const contactLinks = [
     label: "WhatsApp",
     icon: "whatsapp" as const,
     brand: "whatsapp",
-    value: "+62 856-9991-702",
-    href: "https://wa.me/628569991702",
+    value: "+62 851-7993-1702",
+    href: "https://wa.me/6285179931702",
     detail: { id: "Chat langsung", en: "Send a message" },
   },
   {
