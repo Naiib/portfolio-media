@@ -24,7 +24,7 @@ export default function Footer({ language }: { language: Language }) {
               href={social.href}
               key={social.label}
               target={social.href.startsWith("https://") ? "_blank" : undefined}
-              rel={social.href.startsWith("https://") ? "noreferrer" : undefined}
+              rel={social.href.startsWith("https://") ? "noopener noreferrer" : undefined}
             >
               {social.label}
             </a>

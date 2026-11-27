@@ -4,20 +4,21 @@ import Link from "next/link";
 import { useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import { t, type Language } from "./Language";
+import Icon from "./Icon";
 
 const navLinks: Record<Language, { label: string; href: string }[]> = {
   id: [
     { label: "Profil", href: "#about" },
     { label: "Keahlian", href: "#skills" },
     { label: "Pengalaman", href: "#experience" },
-    { label: "Proyek", href: "#work" },
+    { label: "Karya", href: "#projects" },
     { label: "Kontak", href: "#contact" },
   ],
   en: [
     { label: "About", href: "#about" },
     { label: "Skills", href: "#skills" },
     { label: "Experience", href: "#experience" },
-    { label: "Projects", href: "#work" },
+    { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ],
 };
@@ -40,15 +41,29 @@ export default function Navbar({ language, onLanguageChange }: NavbarProps) {
         className="page-container nav-content"
         aria-label={t(language, "Navigasi utama", "Main navigation")}
       >
-        <Link href="#home" className="portfolio-brand">Naqib Muhtadi<span>.</span></Link>
+        <Link href="#home" className="portfolio-brand">
+          Naqib Muhtadi<span>.</span>
+        </Link>
 
         <div className="desktop-nav">
           {links.map((link) => (
-            <a key={link.href} href={link.href}>{link.label}</a>
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
           ))}
         </div>
 
         <div className="nav-actions">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-cv-link"
+            aria-label={t(language, "Buka CV (PDF)", "Open CV (PDF)")}
+          >
+            <Icon name="document" />
+            <span>CV</span>
+          </a>
           <div
             className="language-switch"
             role="group"
@@ -75,11 +90,25 @@ export default function Navbar({ language, onLanguageChange }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
               {mobileOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 6l12 12M18 6L6 18"
+                />
               ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 7h16M4 12h16M4 17h16"
+                />
               )}
             </svg>
           </button>
@@ -97,6 +126,14 @@ export default function Navbar({ language, onLanguageChange }: NavbarProps) {
               {link.label}
             </a>
           ))}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+          >
+            {t(language, "Lihat / Unduh CV (PDF)", "View / Download CV (PDF)")}
+          </a>
         </div>
       )}
     </header>

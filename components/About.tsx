@@ -11,30 +11,53 @@ export default function About({ language }: { language: Language }) {
             {t(language, "Tentang Saya", "About Me")}
           </p>
           <h2>
-            {t(language, "Saya mengubah ide menjadi pengalaman yang terasa jelas.", "I turn ideas into experiences that feel clear.")}
+            {t(
+              language,
+              "Mendokumentasikan kegiatan lewat foto dan video.",
+              "Documenting events through photography and video.",
+            )}
           </h2>
         </div>
         <div className="about-copy">
           <p>
-            {t(language,
-              "Sebagai mahasiswa Teknik Informatika di UIN Jakarta, saya senang mempertemukan logika dan rasa visual. Saya merancang alur digital yang mudah dipahami, lalu menguatkannya dengan detail visual yang konsisten—mulai dari wireframe hingga identitas grafis.",
-              "As an Informatics Engineering student at UIN Jakarta, I enjoy bringing logic and visual craft together. I design digital flows that feel easy to understand, then strengthen them with consistent visual details—from wireframes to graphic identity.")}
+            {t(
+              language,
+              "Saya mahasiswa Teknik Informatika di UIN Syarif Hidayatullah Jakarta. Di sini saya membagikan foto dokumentasi kegiatan dan video latihan. Untuk Video Operation dan editing, saya masih belajar dasar-dasarnya dan terus mengembangkan kemampuan.",
+              "I’m an Informatics Engineering student at UIN Syarif Hidayatullah Jakarta. This portfolio shares event photographs and video practice clips. I’m still learning the basics of video operation and editing and continuing to build my skills.",
+            )}
           </p>
           <div className="profile-facts">
             <div>
-              <span><Icon name="layers" />{t(language, "Fokus", "Focus")}</span>
-              <strong>UI/UX · Graphic Design</strong>
-            </div>
-            <div>
-              <span><Icon name="graduation" />{t(language, "Pendidikan", "Education")}</span>
+              <span>
+                <Icon name="camera" />
+                {t(language, "Fokus Utama", "Core Focus")}
+              </span>
               <strong>
-                {t(language,
-                  "Teknik Informatika · UIN Jakarta · 2024—sekarang",
-                  "Informatics Engineering · UIN Jakarta · 2024—present")}
+                {t(
+                  language,
+                  "Fotografi · Video (tahap belajar)",
+                  "Photography · Video (learning)",
+                )}
               </strong>
             </div>
             <div>
-              <span><Icon name="pin" />{t(language, "Lokasi", "Location")}</span>
+              <span>
+                <Icon name="graduation" />
+                {t(language, "Pendidikan", "Education")}
+              </span>
+              <strong>
+                {t(
+                  language,
+                  "Teknik Informatika · UIN Jakarta · 2024—sekarang",
+                  "Informatics Engineering · UIN Jakarta · 2024—present",
+                )}
+              </strong>
+            </div>
+            <div>
+              <span>
+                <Icon name="pin" />
+                {t(language, "Lokasi", "Location")}
+              </span>
               <strong>Tangerang, Indonesia</strong>
             </div>
           </div>

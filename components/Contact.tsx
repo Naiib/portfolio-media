@@ -56,7 +56,7 @@ export default function Contact({ language }: { language: Language }) {
           <h2>
             {t(language, "Punya ide? Mari buat sesuatu yang berarti.", "Have an idea? Let’s make something meaningful.")}
           </h2>
-          <p>{t(language, "Ceritakan kebutuhanmu—saya terbuka untuk proyek, kolaborasi kreatif, dan kesempatan baru.", "Tell me what you have in mind. I’m open to projects, creative collaborations, and new opportunities.")}</p>
+          <p>{t(language, "Ceritakan kebutuhanmu—saya terbuka untuk magang, proyek, dan kolaborasi kreatif.", "Tell me what you have in mind. I’m open to internships, projects, and creative collaborations.")}</p>
           <a className="button button-primary contact-cta" href="mailto:naqibmhtd@gmail.com">
             {t(language, "Mulai lewat email", "Start with an email")}<Icon name="arrow" />
           </a>
@@ -69,7 +69,7 @@ export default function Contact({ language }: { language: Language }) {
               href={contact.href}
               key={contact.label}
               target={contact.href.startsWith("https://") ? "_blank" : undefined}
-              rel={contact.href.startsWith("https://") ? "noreferrer" : undefined}
+              rel={contact.href.startsWith("https://") ? "noopener noreferrer" : undefined}
             >
               <span className="contact-card-number">0{index + 1}</span>
               <span className={`contact-card-icon brand-${contact.brand}`}><Icon name={contact.icon} /></span>
